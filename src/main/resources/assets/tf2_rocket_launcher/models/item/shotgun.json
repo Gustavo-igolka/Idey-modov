@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "tf2_rocket_launcher:item/shotgun"
+    "layer0": "minecraft:item/crossbow_standby"
   }
 }
