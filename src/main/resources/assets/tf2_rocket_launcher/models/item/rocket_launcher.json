@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "tf2_rocket_launcher:item/rocket_launcher"
+  }
+}

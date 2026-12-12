@@ -3,13 +3,13 @@
   "id": "${mod_id}",
   "version": "${version}",
   "name": "${mod_name}",
-  "description": "A small Minecraft mod built from the Idey-modov template.",
+  "description": "A Team Fortress 2-inspired rocket launcher with rocket jumping.",
   "authors": ["Gustavo-igolka"],
   "license": "All-Rights-Reserved",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.gustavo.ideymodov.IdeyModov"],
-    "client": ["com.gustavo.ideymodov.client.IdeyModovClient"]
+    "main": ["com.gustavo.tf2rocketlauncher.Tf2RocketLauncher"],
+    "client": ["com.gustavo.tf2rocketlauncher.client.Tf2RocketLauncherClient"]
   },
   "depends": {
     "fabricloader": ">=0.20.1",
