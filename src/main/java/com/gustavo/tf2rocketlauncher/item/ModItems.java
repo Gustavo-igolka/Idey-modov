@@ -14,18 +14,29 @@ public final class ModItems {
             ResourceLocation.fromNamespaceAndPath(Tf2RocketLauncher.MOD_ID, "rocket"),
             new Item(new Item.Properties())
     );
-
     public static final Item ROCKET_LAUNCHER = Registry.register(
             BuiltInRegistries.ITEM,
             ResourceLocation.fromNamespaceAndPath(Tf2RocketLauncher.MOD_ID, "rocket_launcher"),
-            new RocketLauncherItem(new Item.Properties().stacksTo(1))
+            new RocketLauncherItem(new Item.Properties())
+    );
+    public static final Item SHOTGUN = Registry.register(
+            BuiltInRegistries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(Tf2RocketLauncher.MOD_ID, "shotgun"),
+            new ShotgunItem(new Item.Properties())
+    );
+    public static final Item SHOVEL = Registry.register(
+            BuiltInRegistries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(Tf2RocketLauncher.MOD_ID, "shovel"),
+            new ShovelItem(new Item.Properties())
     );
 
-    private ModItems() {
-    }
+    private ModItems() {}
 
     public static void initialize() {
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register(entries -> entries.accept(ROCKET_LAUNCHER));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
+            entries.accept(ROCKET_LAUNCHER);
+            entries.accept(SHOTGUN);
+            entries.accept(SHOVEL);
+        });
     }
 }

@@ -1,5 +1,6 @@
 package com.gustavo.tf2rocketlauncher;
 
+import com.gustavo.tf2rocketlauncher.command.MercenaryCommands;
 import com.gustavo.tf2rocketlauncher.entity.ModEntities;
 import com.gustavo.tf2rocketlauncher.item.ModItems;
 import net.fabricmc.api.ModInitializer;
@@ -14,6 +15,7 @@ public class Tf2RocketLauncher implements ModInitializer {
     public void onInitialize() {
         ModEntities.initialize();
         ModItems.initialize();
-        LOGGER.info("TF2 Rocket Launcher initialized");
+        MercenaryCommands.initialize();
+        LOGGER.info("TF2 Mercenaries initialized");
     }
 }

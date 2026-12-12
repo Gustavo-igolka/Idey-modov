@@ -1,5 +1,7 @@
 {
   "item.tf2_rocket_launcher.rocket_launcher": "Ракетница",
   "item.tf2_rocket_launcher.rocket": "Ракета",
-  "itemGroup.tf2_rocket_launcher": "TF2 Rocket Launcher"
+  "item.tf2_rocket_launcher.shotgun": "Дробовик",
+  "item.tf2_rocket_launcher.shovel": "Лопата",
+  "itemGroup.tf2_rocket_launcher": "TF2: Наёмники"
 }
