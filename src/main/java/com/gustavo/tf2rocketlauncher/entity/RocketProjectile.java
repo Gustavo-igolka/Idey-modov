@@ -37,46 +37,47 @@ public class RocketProjectile extends ThrowableItemProjectile {
     @Override
     protected void onHit(HitResult hitResult) {
         if (!level().isClientSide) {
-            createBlastEffects();
-            applyBlastDamageAndKnockback();
+            explodeAt(position());
             discard();
         }
     }
 
-    private void createBlastEffects() {
-        Vec3 center = position();
+    private void explodeAt(Vec3 center) {
+        // Explicit particles and sound: the zero-strength vanilla explosion does not
+        // supply gameplay damage/knockback and cannot break blocks.
         level().explode(this, center.x, center.y, center.z, 0.0F, Level.ExplosionInteraction.NONE);
         if (level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.EXPLOSION, center.x, center.y, center.z,
                     1, 0.0D, 0.0D, 0.0D, 0.0D);
             serverLevel.sendParticles(ParticleTypes.SMOKE, center.x, center.y, center.z,
-                    12, 0.25D, 0.25D, 0.25D, 0.04D);
+                    14, 0.28D, 0.22D, 0.28D, 0.035D);
         }
         level().playSound(null, center.x, center.y, center.z,
-                SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.0F, 1.0F);
-    }
+                SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.0F, 0.9F);
 
-    private void applyBlastDamageAndKnockback() {
-        Vec3 center = position();
-        for (LivingEntity target : level().getEntitiesOfClass(
-                LivingEntity.class, new AABB(center, center).inflate(BLAST_RADIUS))) {
-            Vec3 offset = target.position().add(0.0D, target.getBbHeight() * 0.5D, 0.0D).subtract(center);
+        AABB area = new AABB(center, center).inflate(BLAST_RADIUS);
+        for (LivingEntity target : level().getEntitiesOfClass(LivingEntity.class, area)) {
+            Vec3 targetCenter = target.position().add(0.0D, target.getBbHeight() * 0.5D, 0.0D);
+            Vec3 offset = targetCenter.subtract(center);
             double distance = offset.length();
             if (distance > BLAST_RADIUS) continue;
 
             double falloff = Math.max(0.0D, 1.0D - distance / BLAST_RADIUS);
             boolean selfHit = target == getOwner();
+
+            // Self damage is deliberately low; other targets take a stronger hit.
             float damage = (float) ((selfHit ? 3.0D : 12.0D) * falloff);
             if (damage > 0.1F) {
                 target.hurt(level().damageSources().explosion(this, getOwner()), damage);
             }
 
+            // Blast impulse is applied independently from damage for a reliable rocket jump.
             Vec3 direction = offset.lengthSqr() < 1.0E-6D
                     ? new Vec3(0.0D, 1.0D, 0.0D)
                     : offset.normalize();
-            direction = direction.add(0.0D, selfHit ? 0.75D : 0.3D, 0.0D).normalize();
-            double strength = (selfHit ? 2.8D : 1.8D) * falloff;
-            target.setDeltaMovement(target.getDeltaMovement().add(direction.scale(strength)));
+            direction = direction.add(0.0D, selfHit ? 0.85D : 0.3D, 0.0D).normalize();
+            double impulse = (selfHit ? 3.0D : 1.65D) * falloff;
+            target.setDeltaMovement(target.getDeltaMovement().add(direction.scale(impulse)));
             target.hurtMarked = true;
         }
     }
