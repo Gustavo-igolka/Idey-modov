@@ -31,13 +31,17 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
+def resourceVersion = project.version.toString()
+def resourceModId = project.mod_id.toString()
+def resourceModName = project.mod_name.toString()
+
 processResources {
-    inputs.property "version", project.version
-    inputs.property "mod_id", project.mod_id
-    inputs.property "mod_name", project.mod_name
+    inputs.property "version", resourceVersion
+    inputs.property "mod_id", resourceModId
+    inputs.property "mod_name", resourceModName
 
     filesMatching("fabric.mod.json") {
-        expand(version: project.version, mod_id: project.mod_id, mod_name: project.mod_name)
+        expand(version: resourceVersion, mod_id: resourceModId, mod_name: resourceModName)
     }
 }
 
