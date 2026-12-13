@@ -1,5 +1,6 @@
 package com.gustavo.tf2rocketlauncher.item;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -31,7 +32,18 @@ public class ShotgunItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        AmmoManager.initialize(stack);
+
+        if (AmmoManager.magazine(stack) <= 0) {
+            if (!level.isClientSide) {
+                player.displayClientMessage(Component.literal("Нет патронов! Нажмите R для перезарядки."), true);
+            }
+            return InteractionResultHolder.fail(stack);
+        }
+
         if (!level.isClientSide) {
+            if (!AmmoManager.consumeRound(stack)) return InteractionResultHolder.fail(stack);
+
             Vec3 start = player.getEyePosition();
             Vec3 look = player.getViewVector(1.0F);
 
@@ -43,7 +55,6 @@ public class ShotgunItem extends Item {
                 ).normalize();
                 Vec3 intendedEnd = start.add(direction.scale(RANGE));
 
-                // A pellet cannot hit an entity through a solid block.
                 BlockHitResult blockHit = level.clip(new ClipContext(
                         start, intendedEnd,
                         ClipContext.Block.COLLIDER,
