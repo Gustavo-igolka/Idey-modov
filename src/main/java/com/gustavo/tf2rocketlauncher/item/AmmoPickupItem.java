@@ -14,6 +14,10 @@ public class AmmoPickupItem extends Item {
         this.refillFraction = refillFraction;
     }
 
+    public boolean canRefill(Player player) {
+        return AmmoManager.canRefillAllReserves(player);
+    }
+
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         if (level.isClientSide || !(entity instanceof Player player)) return;
