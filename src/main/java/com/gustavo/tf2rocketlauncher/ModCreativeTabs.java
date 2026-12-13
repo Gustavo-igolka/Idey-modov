@@ -7,14 +7,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 
 public final class ModCreativeTabs {
     public static final CreativeModeTab TF2 = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             ResourceLocation.fromNamespaceAndPath(Tf2RocketLauncher.MOD_ID, "tf2_items"),
-            CreativeModeTab.builder(CreativeModeTab.Row.TOP, (index) -> CreativeModeTabs.COMBAT.getIcon())
+            CreativeModeTab.builder(CreativeModeTab.Row.TOP)
                     .title(Component.translatable("itemGroup.tf2_rocket_launcher"))
                     .icon(() -> new ItemStack(ModItems.ROCKET_LAUNCHER))
                     .displayItems((parameters, entries) -> {
