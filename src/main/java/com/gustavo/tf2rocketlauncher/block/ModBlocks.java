@@ -21,6 +21,12 @@ public final class ModBlocks {
     public static final Block MEDKIT_SPAWNER = registerBlock("medkit_spawner", new SupplyBlock(PROPERTIES));
     public static final Block SMALL_AMMO_SPAWNER = registerBlock("small_ammo_spawner", new SupplyBlock(PROPERTIES));
     public static final Block LARGE_AMMO_SPAWNER = registerBlock("large_ammo_spawner", new SupplyBlock(PROPERTIES));
+    public static final Block RED_TEAM_SPAWN = registerBlock("red_team_spawn",
+            new TeamSpawnBlock(PROPERTIES, "tf2_team_red", "RED"));
+    public static final Block BLU_TEAM_SPAWN = registerBlock("blu_team_spawn",
+            new TeamSpawnBlock(PROPERTIES, "tf2_team_blue", "BLU"));
+    public static final Block SUPPLY_CABINET = registerBlock("supply_cabinet",
+            new SupplyCabinetBlock(PROPERTIES.noOcclusion()));
 
     public static final BlockEntityType<SupplyBlockEntity> SUPPLY_BLOCK_ENTITY =
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
