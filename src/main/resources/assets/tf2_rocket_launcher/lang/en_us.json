@@ -5,5 +5,6 @@
   "item.tf2_rocket_launcher.shovel": "Shovel",
   "itemGroup.tf2_rocket_launcher": "TF2: Mercenaries",
   "key.tf2_rocket_launcher.open_mercenary_menu": "Open mercenary menu",
-  "category.tf2_rocket_launcher": "TF2: Mercenaries"
+  "category.tf2_rocket_launcher": "TF2: Mercenaries",
+  "key.tf2_rocket_launcher.reload": "Reload weapon"
 }
