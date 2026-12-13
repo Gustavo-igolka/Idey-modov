@@ -79,6 +79,19 @@ public final class AmmoManager {
         return loaded;
     }
 
+    public static boolean canRefillAllReserves(Player player) {
+        for (ItemStack stack : player.getInventory().items) {
+            if (canRefillReserve(stack)) return true;
+        }
+        return canRefillReserve(player.getOffhandItem());
+    }
+
+    private static boolean canRefillReserve(ItemStack stack) {
+        if (stack.isEmpty() || !isWeapon(stack.getItem())) return false;
+        initialize(stack);
+        return reserve(stack) < startingReserve(stack.getItem());
+    }
+
     public static int refillAllReserves(Player player) {
         return refillAllReserves(player, 1.0F);
     }
