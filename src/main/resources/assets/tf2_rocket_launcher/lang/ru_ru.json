@@ -6,5 +6,6 @@
   "itemGroup.tf2_rocket_launcher": "TF2: Наёмники",
   "key.tf2_rocket_launcher.open_mercenary_menu": "Открыть меню наёмников",
   "category.tf2_rocket_launcher": "TF2: Наёмники",
-  "key.tf2_rocket_launcher.reload": "Перезарядить оружие"
+  "key.tf2_rocket_launcher.reload": "Перезарядить оружие",
+  "item.tf2_rocket_launcher.ammo_pack": "Боезапас"
 }
