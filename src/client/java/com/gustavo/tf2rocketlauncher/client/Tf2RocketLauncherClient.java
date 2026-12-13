@@ -9,5 +9,6 @@ public class Tf2RocketLauncherClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EntityRendererRegistry.register(ModEntities.ROCKET, ThrownItemRenderer::new);
+        Tf2Hud.initialize();
     }
 }
