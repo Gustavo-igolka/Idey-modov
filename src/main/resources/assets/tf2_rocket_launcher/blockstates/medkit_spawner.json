@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "tf2_rocket_launcher:block/medkit_spawner"
+    }
+  }
+}
