@@ -8,12 +8,12 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.resources.ResourceLocation;
 import com.mojang.blaze3d.platform.InputConstants;
 import org.lwjgl.glfw.GLFW;
 
 public class Tf2RocketLauncherClient implements ClientModInitializer {
     private static KeyMapping openMercenaryMenu;
+    private static KeyMapping reloadWeapon;
 
     @Override
     public void onInitializeClient() {
@@ -26,11 +26,22 @@ public class Tf2RocketLauncherClient implements ClientModInitializer {
                 GLFW.GLFW_KEY_M,
                 "category.tf2_rocket_launcher"
         ));
+        reloadWeapon = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.tf2_rocket_launcher.reload",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_R,
+                "category.tf2_rocket_launcher"
+        ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMercenaryMenu.consumeClick()) {
                 if (client.player != null && client.screen == null) {
                     client.setScreen(new MercenarySelectScreen());
+                }
+            }
+            while (reloadWeapon.consumeClick()) {
+                if (client.player != null && client.screen == null) {
+                    client.player.connection.sendCommand("mercenary reload");
                 }
             }
         });
