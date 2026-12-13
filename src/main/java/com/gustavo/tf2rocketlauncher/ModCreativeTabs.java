@@ -29,6 +29,9 @@ public final class ModCreativeTabs {
                         entries.accept(ModBlocks.MEDKIT_SPAWNER);
                         entries.accept(ModBlocks.SMALL_AMMO_SPAWNER);
                         entries.accept(ModBlocks.LARGE_AMMO_SPAWNER);
+                        entries.accept(ModBlocks.RED_TEAM_SPAWN);
+                        entries.accept(ModBlocks.BLU_TEAM_SPAWN);
+                        entries.accept(ModBlocks.SUPPLY_CABINET);
                     }).build()
     );
 
