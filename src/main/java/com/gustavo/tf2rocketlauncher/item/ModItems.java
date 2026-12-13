@@ -29,6 +29,11 @@ public final class ModItems {
             ResourceLocation.fromNamespaceAndPath(Tf2RocketLauncher.MOD_ID, "shovel"),
             new ShovelItem(new Item.Properties())
     );
+    public static final Item AMMO_PACK = Registry.register(
+            BuiltInRegistries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(Tf2RocketLauncher.MOD_ID, "ammo_pack"),
+            new AmmoPackItem(new Item.Properties())
+    );
 
     private ModItems() {}
 
@@ -37,6 +42,7 @@ public final class ModItems {
             entries.accept(ROCKET_LAUNCHER);
             entries.accept(SHOTGUN);
             entries.accept(SHOVEL);
+            entries.accept(AMMO_PACK);
         });
     }
 }
