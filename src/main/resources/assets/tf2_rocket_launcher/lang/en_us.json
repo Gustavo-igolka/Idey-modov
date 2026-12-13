@@ -15,5 +15,6 @@
   "block.tf2_rocket_launcher.mini_medkit_spawner": "Mini Medkit Dispenser",
   "block.tf2_rocket_launcher.medkit_spawner": "Medkit Dispenser",
   "block.tf2_rocket_launcher.small_ammo_spawner": "Small Ammo Dispenser",
-  "block.tf2_rocket_launcher.large_ammo_spawner": "Large Ammo Dispenser"
+  "block.tf2_rocket_launcher.large_ammo_spawner": "Large Ammo Dispenser",
+  "key.tf2_rocket_launcher.open_team_menu": "Open team selection menu"
 }
