@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
 
 public final class SupplyCabinetTicker {
@@ -29,7 +30,7 @@ public final class SupplyCabinetTicker {
                             BlockPos pos = origin.offset(x, y, z);
                             var state = world.getBlockState(pos);
                             if (state.getBlock() != ModBlocks.SUPPLY_CABINET
-                                    || state.getValue(DoublePlantBlock.HALF) != DoublePlantBlock.Half.LOWER) {
+                                    || state.getValue(DoublePlantBlock.HALF) != DoubleBlockHalf.LOWER) {
                                 continue;
                             }
 
