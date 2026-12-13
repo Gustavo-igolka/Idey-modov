@@ -14,6 +14,7 @@ import org.lwjgl.glfw.GLFW;
 public class Tf2RocketLauncherClient implements ClientModInitializer {
     private static KeyMapping openMercenaryMenu;
     private static KeyMapping reloadWeapon;
+    private static KeyMapping openTeamMenu;
 
     @Override
     public void onInitializeClient() {
@@ -24,6 +25,12 @@ public class Tf2RocketLauncherClient implements ClientModInitializer {
                 "key.tf2_rocket_launcher.open_mercenary_menu",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_M,
+                "category.tf2_rocket_launcher"
+        ));
+        openTeamMenu = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.tf2_rocket_launcher.open_team_menu",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_N,
                 "category.tf2_rocket_launcher"
         ));
         reloadWeapon = KeyBindingHelper.registerKeyBinding(new KeyMapping(
@@ -37,6 +44,11 @@ public class Tf2RocketLauncherClient implements ClientModInitializer {
             while (openMercenaryMenu.consumeClick()) {
                 if (client.player != null && client.screen == null) {
                     client.setScreen(new MercenarySelectScreen());
+                }
+            }
+            while (openTeamMenu.consumeClick()) {
+                if (client.player != null && client.screen == null) {
+                    client.setScreen(new TeamSelectScreen());
                 }
             }
             while (reloadWeapon.consumeClick()) {
