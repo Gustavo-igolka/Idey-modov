@@ -15,5 +15,6 @@
   "block.tf2_rocket_launcher.mini_medkit_spawner": "Спавнер мини-аптечки",
   "block.tf2_rocket_launcher.medkit_spawner": "Спавнер аптечки",
   "block.tf2_rocket_launcher.small_ammo_spawner": "Спавнер малого боезапаса",
-  "block.tf2_rocket_launcher.large_ammo_spawner": "Спавнер большого боезапаса"
+  "block.tf2_rocket_launcher.large_ammo_spawner": "Спавнер большого боезапаса",
+  "key.tf2_rocket_launcher.open_team_menu": "Открыть меню выбора команды"
 }
