@@ -76,7 +76,7 @@ public class SupplyBlockEntity extends BlockEntity {
     }
 
     private void spawn(ServerLevel level, BlockPos pos, Item item) {
-        ItemEntity entity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1.05,
+        ItemEntity entity = new SupplyItemEntity(level, pos.getX() + 0.5, pos.getY() + 1.05,
                 pos.getZ() + 0.5, new ItemStack(item));
         entity.setUnlimitedLifetime();
         entity.setDefaultPickUpDelay();
