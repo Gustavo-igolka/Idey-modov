@@ -7,5 +7,13 @@
   "key.tf2_rocket_launcher.open_mercenary_menu": "Open mercenary menu",
   "category.tf2_rocket_launcher": "TF2: Mercenaries",
   "key.tf2_rocket_launcher.reload": "Reload weapon",
-  "item.tf2_rocket_launcher.ammo_pack": "Ammo Pack"
+  "item.tf2_rocket_launcher.ammo_pack": "Ammo Pack",
+  "item.tf2_rocket_launcher.mini_medkit": "Mini Medkit",
+  "item.tf2_rocket_launcher.medkit": "Medkit",
+  "item.tf2_rocket_launcher.small_ammo_pack": "Small Ammo Pack",
+  "item.tf2_rocket_launcher.large_ammo_pack": "Large Ammo Pack",
+  "block.tf2_rocket_launcher.mini_medkit_spawner": "Mini Medkit Dispenser",
+  "block.tf2_rocket_launcher.medkit_spawner": "Medkit Dispenser",
+  "block.tf2_rocket_launcher.small_ammo_spawner": "Small Ammo Dispenser",
+  "block.tf2_rocket_launcher.large_ammo_spawner": "Large Ammo Dispenser"
 }
