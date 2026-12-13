@@ -19,6 +19,16 @@ public final class MercenaryCommands {
 
     private MercenaryCommands() {}
 
+    private static int setTeam(net.minecraft.server.level.ServerPlayer player, String team) {
+        player.getTags().stream()
+                .filter(tag -> tag.equals("tf2_team_red") || tag.equals("tf2_team_blue"))
+                .toList().forEach(player::removeTag);
+        player.addTag("tf2_team_" + team);
+        player.displayClientMessage(Component.literal(
+                team.equals("red") ? "Вы вступили в команду RED." : "Вы вступили в команду BLU."), false);
+        return 1;
+    }
+
     public static void initialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(Commands.literal("mercenary")
@@ -27,6 +37,9 @@ public final class MercenaryCommands {
                                     "Доступные наёмники: Солдат. Выбор: /mercenary soldier"), false);
                             return 1;
                         })
+                        .then(Commands.literal("team")
+                                .then(Commands.literal("red").executes(context -> setTeam(context.getSource().getPlayerOrException(), "red")))
+                                .then(Commands.literal("blue").executes(context -> setTeam(context.getSource().getPlayerOrException(), "blue"))))
                         .then(Commands.literal("reload").executes(context -> {
                             var player = context.getSource().getPlayerOrException();
                             ItemStack held = player.getMainHandItem();
