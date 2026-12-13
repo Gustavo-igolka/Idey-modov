@@ -31,8 +31,11 @@ public final class MercenarySelectScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics, mouseX, mouseY, partialTick);
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        // Blur/darken the world first, then draw the menu panel once.
+        // Screen.render() calls renderBackground() before rendering its widgets.
+        super.renderBackground(graphics, mouseX, mouseY, partialTick);
+
         int centerX = this.width / 2;
         graphics.fill(centerX - 132, this.height / 2 - 66,
                 centerX + 132, this.height / 2 + 54, 0xD91B1B1B);
@@ -43,6 +46,10 @@ public final class MercenarySelectScreen extends Screen {
                 "Доступные наёмники", centerX, this.height / 2 - 28, 0xFFFFD27A);
         graphics.drawCenteredString(this.font,
                 "Новые классы появятся позже", centerX, this.height / 2 + 25, 0xFFB8B8B8);
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
