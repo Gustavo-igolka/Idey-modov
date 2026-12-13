@@ -2,6 +2,7 @@ package com.gustavo.tf2rocketlauncher.item;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -76,6 +77,29 @@ public final class AmmoManager {
         tag.putInt(RESERVE_KEY, reserve - loaded);
         setTag(stack, tag);
         return loaded;
+    }
+
+    public static int refillAllReserves(Player player) {
+        int restored = 0;
+        for (ItemStack stack : player.getInventory().items) {
+            restored += refillReserve(stack);
+        }
+        restored += refillReserve(player.getOffhandItem());
+        return restored;
+    }
+
+    private static int refillReserve(ItemStack stack) {
+        if (stack.isEmpty() || !isWeapon(stack.getItem())) return 0;
+        initialize(stack);
+        CompoundTag tag = getTag(stack);
+        int current = Math.max(0, tag.getInt(RESERVE_KEY));
+        int maximum = startingReserve(stack.getItem());
+        int added = Math.max(0, maximum - current);
+        if (added > 0) {
+            tag.putInt(RESERVE_KEY, maximum);
+            setTag(stack, tag);
+        }
+        return added;
     }
 
     private static CompoundTag getTag(ItemStack stack) {
