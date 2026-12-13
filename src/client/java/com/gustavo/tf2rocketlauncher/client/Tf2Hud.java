@@ -1,5 +1,6 @@
 package com.gustavo.tf2rocketlauncher.client;
 
+import com.gustavo.tf2rocketlauncher.item.AmmoManager;
 import com.gustavo.tf2rocketlauncher.item.ModItems;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.Minecraft;
@@ -16,7 +17,7 @@ public final class Tf2Hud {
 
             var player = minecraft.player;
             boolean hasMercenaryEquipment = player.getInventory().items.stream()
-                    .anyMatch(stack -> isMercenaryWeapon(stack));
+                    .anyMatch(Tf2Hud::isMercenaryWeapon);
             if (!hasMercenaryEquipment && !isMercenaryWeapon(player.getMainHandItem())) return;
 
             renderHealth(graphics, player.getHealth(), player.getMaxHealth(),
@@ -52,12 +53,26 @@ public final class Tf2Hud {
     private static void renderWeapon(GuiGraphics graphics, ItemStack held, int width, int height) {
         if (!isMercenaryWeapon(held)) return;
         String weaponName = held.getHoverName().getString();
-        int panelWidth = Math.max(116, Minecraft.getInstance().font.width(weaponName) + 18);
+        int panelWidth = Math.max(132, Minecraft.getInstance().font.width(weaponName) + 52);
         int x = width - panelWidth - 12;
-        int y = height - 40;
+        int y = height - 48;
         graphics.fill(x, y - 6, width - 8, height - 8, 0xB0101010);
         graphics.drawString(Minecraft.getInstance().font, weaponName,
-                x + 8, y + 2, 0xFFFFFFFF, true);
-        graphics.fill(x + 8, y + 17, width - 16, y + 19, 0xFFB8A77A);
+                x + 8, y + 1, 0xFFFFFFFF, true);
+
+        if (AmmoManager.isWeapon(held.getItem())) {
+            int magazine = AmmoManager.magazine(held);
+            int reserve = AmmoManager.reserve(held);
+            String ammoText = magazine + "/" + AmmoManager.magazineSize(held.getItem())
+                    + "  |  " + reserve;
+            int ammoColor = magazine == 0 ? 0xFFFF5555 : 0xFFFFD27A;
+            graphics.drawString(Minecraft.getInstance().font, ammoText,
+                    x + 8, y + 15, ammoColor, true);
+            graphics.drawString(Minecraft.getInstance().font, "R — перезарядка",
+                    x + 8, y + 27, 0xFFB8B8B8, true);
+        } else {
+            graphics.drawString(Minecraft.getInstance().font, "Ближний бой",
+                    x + 8, y + 17, 0xFFB8B8B8, true);
+        }
     }
 }
