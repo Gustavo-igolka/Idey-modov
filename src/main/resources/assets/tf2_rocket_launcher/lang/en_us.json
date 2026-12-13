@@ -6,5 +6,6 @@
   "itemGroup.tf2_rocket_launcher": "TF2: Mercenaries",
   "key.tf2_rocket_launcher.open_mercenary_menu": "Open mercenary menu",
   "category.tf2_rocket_launcher": "TF2: Mercenaries",
-  "key.tf2_rocket_launcher.reload": "Reload weapon"
+  "key.tf2_rocket_launcher.reload": "Reload weapon",
+  "item.tf2_rocket_launcher.ammo_pack": "Ammo Pack"
 }
