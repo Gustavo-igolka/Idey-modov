@@ -2,6 +2,7 @@ package com.gustavo.tf2rocketlauncher.item;
 
 import com.gustavo.tf2rocketlauncher.entity.ModEntities;
 import com.gustavo.tf2rocketlauncher.entity.RocketProjectile;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -16,14 +17,24 @@ public class RocketLauncherItem extends Item {
     private static final float ROCKET_SPEED = 2.8F;
 
     public RocketLauncherItem(Properties properties) {
-        super(properties);
+        super(properties.stacksTo(1));
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        AmmoManager.initialize(stack);
+
+        if (AmmoManager.magazine(stack) <= 0) {
+            if (!level.isClientSide) {
+                player.displayClientMessage(Component.literal("Нет ракет! Нажмите R для перезарядки."), true);
+            }
+            return InteractionResultHolder.fail(stack);
+        }
 
         if (!level.isClientSide) {
+            if (!AmmoManager.consumeRound(stack)) return InteractionResultHolder.fail(stack);
+
             RocketProjectile rocket = new RocketProjectile(ModEntities.ROCKET, level);
             rocket.setOwner(player);
             rocket.setPos(player.getX(), player.getEyeY() - 0.15D, player.getZ());
