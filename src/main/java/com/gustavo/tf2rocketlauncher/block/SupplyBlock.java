@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
+@SuppressWarnings("unchecked")
 public class SupplyBlock extends Block implements EntityBlock {
     public SupplyBlock(Properties properties) {
         super(properties);
@@ -22,6 +23,7 @@ public class SupplyBlock extends Block implements EntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
             Level level, BlockState state, BlockEntityType<T> type) {
-        return createTickerHelper(type, ModBlocks.SUPPLY_BLOCK_ENTITY, SupplyBlockEntity::tick);
+        if (type != ModBlocks.SUPPLY_BLOCK_ENTITY) return null;
+        return (BlockEntityTicker<T>) (BlockEntityTicker<SupplyBlockEntity>) SupplyBlockEntity::tick;
     }
 }
