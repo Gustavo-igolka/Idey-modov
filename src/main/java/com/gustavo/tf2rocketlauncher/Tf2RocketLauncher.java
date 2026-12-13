@@ -17,6 +17,7 @@ public class Tf2RocketLauncher implements ModInitializer {
         ModEntities.initialize();
         ModItems.initialize();
         ModBlocks.initialize();
+        ModCreativeTabs.initialize();
         MercenaryCommands.initialize();
         LOGGER.info("TF2 Mercenaries initialized");
     }
