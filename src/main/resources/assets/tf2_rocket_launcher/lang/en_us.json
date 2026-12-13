@@ -16,5 +16,8 @@
   "block.tf2_rocket_launcher.medkit_spawner": "Medkit Dispenser",
   "block.tf2_rocket_launcher.small_ammo_spawner": "Small Ammo Dispenser",
   "block.tf2_rocket_launcher.large_ammo_spawner": "Large Ammo Dispenser",
-  "key.tf2_rocket_launcher.open_team_menu": "Open team selection menu"
+  "key.tf2_rocket_launcher.open_team_menu": "Open team selection menu",
+  "block.tf2_rocket_launcher.red_team_spawn": "RED Team Spawn",
+  "block.tf2_rocket_launcher.blu_team_spawn": "BLU Team Spawn",
+  "block.tf2_rocket_launcher.supply_cabinet": "Resupply Cabinet"
 }
