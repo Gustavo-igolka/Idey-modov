@@ -1,11 +1,9 @@
 package com.gustavo.tf2rocketlauncher.item;
 
 import com.gustavo.tf2rocketlauncher.Tf2RocketLauncher;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 
 public final class ModItems {
@@ -26,16 +24,5 @@ public final class ModItems {
                 ResourceLocation.fromNamespaceAndPath(Tf2RocketLauncher.MOD_ID, name), item);
     }
 
-    public static void initialize() {
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
-            entries.accept(ROCKET_LAUNCHER);
-            entries.accept(SHOTGUN);
-            entries.accept(SHOVEL);
-            entries.accept(AMMO_PACK);
-            entries.accept(MINI_MEDKIT);
-            entries.accept(MEDKIT);
-            entries.accept(SMALL_AMMO_PACK);
-            entries.accept(LARGE_AMMO_PACK);
-        });
-    }
+    public static void initialize() {}
 }
