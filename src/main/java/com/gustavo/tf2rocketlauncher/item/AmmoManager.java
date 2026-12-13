@@ -80,23 +80,26 @@ public final class AmmoManager {
     }
 
     public static int refillAllReserves(Player player) {
+        return refillAllReserves(player, 1.0F);
+    }
+
+    public static int refillAllReserves(Player player, float fraction) {
         int restored = 0;
-        for (ItemStack stack : player.getInventory().items) {
-            restored += refillReserve(stack);
-        }
-        restored += refillReserve(player.getOffhandItem());
+        for (ItemStack stack : player.getInventory().items) restored += refillReserve(stack, fraction);
+        restored += refillReserve(player.getOffhandItem(), fraction);
         return restored;
     }
 
-    private static int refillReserve(ItemStack stack) {
+    private static int refillReserve(ItemStack stack, float fraction) {
         if (stack.isEmpty() || !isWeapon(stack.getItem())) return 0;
         initialize(stack);
         CompoundTag tag = getTag(stack);
         int current = Math.max(0, tag.getInt(RESERVE_KEY));
         int maximum = startingReserve(stack.getItem());
-        int added = Math.max(0, maximum - current);
+        int target = Math.min(maximum, current + Math.max(1, (int) Math.ceil(maximum * fraction)));
+        int added = target - current;
         if (added > 0) {
-            tag.putInt(RESERVE_KEY, maximum);
+            tag.putInt(RESERVE_KEY, target);
             setTag(stack, tag);
         }
         return added;
